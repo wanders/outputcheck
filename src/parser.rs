@@ -40,10 +40,10 @@ pub fn parse_test_file(path: &Path, text: &str) -> Result<TestSpec> {
 
         // Support both // and # comments
         let trimmed = line.trim_start();
-        let (prefix, rest) = if let Some(r) = trimmed.strip_prefix("//") {
-            ("//", r.trim_start())
+        let rest = if let Some(r) = trimmed.strip_prefix("//") {
+            r.trim_start()
         } else if let Some(r) = trimmed.strip_prefix('#') {
-            ("#", r.trim_start())
+            r.trim_start()
         } else {
             continue;
         };
