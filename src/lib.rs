@@ -1,10 +1,8 @@
 use anyhow::{bail, Context, Result};
-use regex::Regex;
 use shell_words;
 use std::{
     fs,
-    io::{self},
-    path::{Path, PathBuf},
+    path::Path,
     process::Command,
 };
 
@@ -127,12 +125,12 @@ fn evaluate(spec: &TestSpec, stdout: &str) -> Result<()> {
         let block = &blocks[i];
 
         // If this block starts with a label, find it, and set the next block's start after it.
-        let mut local_start = search_start;
+        let local_start = search_start;
 
         if !block.is_empty() {
             if block.len() == 1 && matches!(block[0].kind, DirectiveKind::CheckLabel) {
                 let d = block[0];
-                let (m_start, m_end) = patterns::find(stdout, local_start, &d.pattern).ok_or_else(
+                let (_m_start, m_end) = patterns::find(stdout, local_start, &d.pattern).ok_or_else(
                     || pretty_miss("CHECK-LABEL", &spec.path, d, stdout, local_start),
                 )?;
                 // LABEL found; next content block starts searching after label
