@@ -1,5 +1,4 @@
 use anyhow::{bail, Context, Result};
-use shell_words;
 use std::{
     fs,
     path::Path,
@@ -127,17 +126,15 @@ fn evaluate(spec: &TestSpec, stdout: &str) -> Result<()> {
         // If this block starts with a label, find it, and set the next block's start after it.
         let local_start = search_start;
 
-        if !block.is_empty() {
-            if block.len() == 1 && matches!(block[0].kind, DirectiveKind::CheckLabel) {
-                let d = block[0];
-                let (_m_start, m_end) = patterns::find(stdout, local_start, &d.pattern).ok_or_else(
-                    || pretty_miss("CHECK-LABEL", &spec.path, d, stdout, local_start),
-                )?;
-                // LABEL found; next content block starts searching after label
-                search_start = m_end;
-                i += 1;
-                continue; // move to next block (the post-label checks)
-            }
+        if !block.is_empty() && block.len() == 1 && matches!(block[0].kind, DirectiveKind::CheckLabel) {
+            let d = block[0];
+            let (_m_start, m_end) = patterns::find(stdout, local_start, &d.pattern).ok_or_else(
+                || pretty_miss("CHECK-LABEL", &spec.path, d, stdout, local_start),
+            )?;
+            // LABEL found; next content block starts searching after label
+            search_start = m_end;
+            i += 1;
+            continue; // move to next block (the post-label checks)
         }
 
         // Regular block (no label header)
