@@ -1,7 +1,7 @@
 outputcheck
 ===========
 
-[https://llvm.org/docs/CommandGuide/FileCheck.html](FileCheck)-style
+[FileCheck](https://llvm.org/docs/CommandGuide/FileCheck.html)-style
 testing for rust integration tests.
 
 Example
@@ -15,9 +15,8 @@ Then in tests/integration.rs write:
 ```rust
 #[test]
 fn run_output_check_tests() {
-
     outputcheck::run([
-	"tests/outputcheck/simple.txt",
+        "tests/outputcheck/simple.txt",
     ]);
 }
 ```
